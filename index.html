@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#10b981">
+<link rel="manifest" href="/manifest.json">
+<title>Kairo Quant | AI Opportunity Intelligence</title>
+<style>
+:root{--bg:#070b13;--panel:#101722;--panel2:#151f2d;--panel3:#1d2a3b;--border:#263447;--line:#324459;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--blue:#3b82f6;--purple:#8b5cf6;--cyan:#06b6d4;--text:#edf3fb;--muted:#8ea0b6;--dim:#53657a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+.nav{position:sticky;top:0;z-index:100;background:rgba(7,11,19,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{font-size:18px;font-weight:850;letter-spacing:.3px;white-space:nowrap}.nav-logo span{color:var(--green)}.nav-logo .al{color:var(--cyan);font-size:11px;vertical-align:super;margin-left:3px}
+.nav-links{display:flex;gap:16px;font-size:13px}.nav-links a{color:var(--muted);transition:color .2s}.nav-links a:hover,.nav-links a.active{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:10px}.nav-badge{background:var(--green);color:#03100c;font-size:10px;padding:3px 9px;border-radius:99px;font-weight:800}.clock{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hero{padding:30px 18px 20px;background:linear-gradient(180deg,rgba(16,185,129,.09),rgba(6,182,212,.035) 54%,transparent);border-bottom:1px solid rgba(38,52,71,.5)}
+.hero-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(280px,1.15fr) minmax(280px,.85fr);gap:18px;align-items:stretch}
+.hero-copy{padding:10px 0}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.9px;color:var(--cyan);font-weight:800;margin-bottom:8px}
+.hero h1{font-size:clamp(28px,4.5vw,52px);font-weight:900;line-height:1.02;margin-bottom:10px;letter-spacing:0}
+.hero h1 .g{background:linear-gradient(135deg,var(--green),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:15px;max-width:700px;line-height:1.55;margin-bottom:18px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:10px}
+.hero-stat{background:rgba(16,23,34,.78);border:1px solid var(--border);border-radius:8px;padding:11px 12px}.hero-stat .val{font-size:22px;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums}.hero-stat .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+.command-card{background:linear-gradient(180deg,rgba(21,31,45,.98),rgba(16,23,34,.98));border:1px solid var(--border);border-radius:8px;padding:15px;display:grid;gap:12px}
+.command-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.command-title strong{font-size:14px}.read-only{font-size:10px;color:#06100d;background:var(--green);font-weight:900;border-radius:99px;padding:3px 8px}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel)}
+.mode-btn{min-height:48px;border:0;border-right:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-weight:850;letter-spacing:.4px;transition:all .18s}.mode-btn:last-child{border-right:0}
+.mode-btn small{display:block;font-size:10px;font-weight:700;color:var(--dim);margin-top:2px}.mode-btn.as{background:rgba(239,68,68,.16);color:var(--red)}.mode-btn.al{background:rgba(16,185,129,.16);color:var(--green)}.mode-btn.as small,.mode-btn.al small{color:var(--text)}
+.desk-line{display:grid;grid-template-columns:1fr 1fr;gap:8px}.desk-tile{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px}.desk-tile span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.desk-tile strong{font-size:14px}
+.container{max-width:1240px;margin:0 auto;padding:0 14px}.section{padding:22px 0}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;text-transform:uppercase;letter-spacing:1.8px;color:var(--muted);margin-bottom:12px;padding-left:10px;border-left:3px solid var(--green);font-weight:800}.section-title span{font-size:11px;text-transform:none;letter-spacing:0;color:var(--dim);font-weight:700}
+.ticker-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}.ticker-card{flex:0 0 auto;min-width:148px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px 14px}.ticker-sym{font-size:11px;color:var(--muted);font-weight:750}.ticker-price{font-size:18px;font-weight:850;margin:3px 0}.ticker-change{font-size:12px;font-weight:800}.up{color:var(--green)}.down{color:var(--red)}
+.scanner-shell{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}.scanner-head{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.scanner-head h2{font-size:15px}.scanner-head p{font-size:12px;color:var(--muted);margin-top:2px}.refresh-btn{background:var(--panel2);border:1px solid var(--line);color:var(--green);padding:7px 12px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:850}
+.scan-summary{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:8px;padding:12px 15px;border-bottom:1px solid var(--border);background:rgba(21,31,45,.55)}.scan-stat{background:rgba(7,11,19,.42);border:1px solid rgba(50,68,89,.75);border-radius:8px;padding:9px 10px}.scan-stat .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.scan-stat .v{font-size:18px;font-weight:900;margin-top:3px;font-variant-numeric:tabular-nums}
+.proof-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 15px;border-bottom:1px solid var(--border);background:rgba(6,182,212,.045)}.proof-pill{border:1px solid rgba(50,68,89,.75);background:rgba(7,11,19,.38);border-radius:8px;padding:8px 10px;font-size:11px}.proof-pill span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}.proof-pill strong{font-family:Consolas,monospace;color:var(--cyan);word-break:break-word}
+.scan-wrap{overflow-x:auto}.scan-table{width:100%;border-collapse:collapse;font-size:12px}.scan-table th{padding:9px 10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--border);background:#0c121d}.scan-table td{padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap}.scan-table tr:hover{background:rgba(16,185,129,.035)}
+.badge{display:inline-block;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:850}.b-fire{background:rgba(239,68,68,.17);color:var(--red)}.b-ready{background:rgba(245,158,11,.17);color:var(--yellow)}.b-watch{background:rgba(107,114,128,.15);color:var(--muted)}.b-trig{background:rgba(16,185,129,.17);color:var(--green)}.b-review{background:rgba(6,182,212,.17);color:var(--cyan)}.b-pull{background:rgba(139,92,246,.17);color:var(--purple)}.b-block{background:rgba(107,114,128,.12);color:#778397}
+.signal-feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.sig-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:15px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}.sig-card:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(6,182,212,.08)}.sig-card:before{content:'';position:absolute;top:0;left:0;right:0;height:3px}.sig-card.short:before{background:linear-gradient(90deg,var(--red),var(--yellow))}.sig-card.long:before{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.sig-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sig-sym{font-size:17px;font-weight:900}.sig-side{font-size:11px;font-weight:850;padding:3px 10px;border-radius:5px}.sig-side.short{background:rgba(239,68,68,.16);color:var(--red)}.sig-side.long{background:rgba(16,185,129,.16);color:var(--green)}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.sig-item{font-size:11px}.sig-item .k{color:var(--muted)}.sig-item .v{font-weight:800}.meters{display:flex;gap:6px;flex-wrap:wrap}.m{font-size:10px;padding:3px 7px;border-radius:4px;background:var(--panel2);color:var(--muted)}.m.ok{color:var(--green);background:rgba(16,185,129,.11)}.m.warn{color:var(--yellow);background:rgba(245,158,11,.12)}
+.meter-row{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:10px}.meter-lbl{width:65px;color:var(--muted);text-align:right}.meter-bar{flex:1;height:5px;background:#283545;border-radius:3px;overflow:hidden}.meter-fill{height:100%;border-radius:3px}.meter-val{width:30px;font-weight:750;font-size:9px}
+.evidence-grid{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(280px,1.05fr);gap:12px}.evidence-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:15px;min-height:150px}.evidence-card h3{font-size:14px;margin-bottom:8px}.ev-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding:8px 0;font-size:12px}.ev-row:last-child{border-bottom:0}.ev-row span:first-child{color:var(--muted)}.ev-row span:last-child{text-align:right;font-weight:800;word-break:break-word}.proof{font-family:Consolas,monospace;color:var(--cyan)}
+.feed-item{display:grid;grid-template-columns:86px 1fr 74px;gap:8px;align-items:center;border-bottom:1px solid var(--border);padding:8px 0;font-size:12px}.feed-item:last-child{border-bottom:0}.feed-time{color:var(--muted);font-variant-numeric:tabular-nums}.feed-main strong{display:block}.feed-main span{color:var(--muted);font-size:11px}.feed-hash{font-family:Consolas,monospace;color:var(--cyan);font-size:10px;text-align:right}
+.leader-strip{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:10px;margin-bottom:12px}.leader-tile{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:13px}.leader-tile span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}.leader-tile strong{display:block;font-size:15px}.leader-tile small{display:block;color:var(--cyan);font-size:11px;margin-top:4px}
+.ai-board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.ai-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:15px;display:grid;gap:12px;position:relative;overflow:hidden}.ai-card:before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--cyan))}.ai-card.paused:before{background:linear-gradient(90deg,var(--yellow),var(--red))}.ai-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.ai-name{font-size:16px;font-weight:900}.ai-meta{color:var(--muted);font-size:11px;margin-top:2px}.ai-score{--p:0;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),#2a3748 0);display:grid;place-items:center;flex:0 0 auto}.ai-score:after{content:attr(data-score);width:56px;height:56px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:16px;font-weight:900}.ai-desc{font-size:12px;color:var(--muted);line-height:1.45;min-height:34px}.ai-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ai-stat{background:rgba(7,11,19,.38);border:1px solid rgba(50,68,89,.75);border-radius:8px;padding:8px}.ai-stat span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px}.ai-stat strong{font-size:13px}.ai-bar{height:7px;background:#283545;border-radius:99px;overflow:hidden}.ai-bar div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--cyan))}.ai-tags{display:flex;gap:6px;flex-wrap:wrap}.ai-tag{font-size:10px;font-weight:850;padding:3px 7px;border-radius:5px;background:rgba(6,182,212,.12);color:var(--cyan)}.ai-tag.hot{background:rgba(16,185,129,.14);color:var(--green)}.ai-tag.warn{background:rgba(245,158,11,.13);color:var(--yellow)}
+.audit-metrics{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:8px;margin-bottom:12px}.audit-metric{background:rgba(7,11,19,.38);border:1px solid rgba(50,68,89,.75);border-radius:8px;padding:10px}.audit-metric span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px}.audit-metric strong{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.price-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:20px;text-align:center;position:relative}.price-card.feat{border-color:var(--green);box-shadow:0 0 24px rgba(16,185,129,.08)}.price-card.feat:after{content:'POPULAR';position:absolute;top:-1px;right:16px;background:var(--green);color:#02110d;font-size:9px;font-weight:900;padding:4px 10px;border-radius:0 0 6px 6px}.price-name{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.price-amt{font-size:32px;font-weight:900;margin-bottom:3px}.price-amt span{font-size:13px;color:var(--muted);font-weight:500}.price-desc{font-size:12px;color:var(--muted);margin-bottom:14px}.price-feat{list-style:none;text-align:left;margin-bottom:16px}.price-feat li{padding:6px 0;font-size:12px;border-bottom:1px solid var(--border)}.price-feat li:before{content:'+ ';color:var(--green);font-weight:900}.price-btn{display:block;width:100%;padding:10px;border:none;border-radius:8px;font-size:13px;font-weight:850;cursor:pointer}.price-btn.pri{background:linear-gradient(135deg,var(--green),var(--cyan));color:#03110e}.price-btn.sec{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.beta-shell{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(300px,1.15fr);gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px}.beta-copy h3{font-size:20px;margin-bottom:8px}.beta-copy p{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:12px}.beta-points{display:grid;gap:8px}.beta-point{background:rgba(7,11,19,.38);border:1px solid rgba(50,68,89,.75);border-radius:8px;padding:10px;font-size:12px}.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lead-form label{display:grid;gap:5px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:850}.lead-form input,.lead-form select{width:100%;background:#0c121d;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:11px;font-size:13px;outline:none}.lead-form input:focus,.lead-form select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(16,185,129,.12)}.lead-wide{grid-column:1/-1}.lead-submit{grid-column:1/-1;background:linear-gradient(135deg,var(--green),var(--cyan));color:#03110e;border:0;border-radius:8px;padding:12px;font-weight:900;cursor:pointer}.lead-status{grid-column:1/-1;min-height:20px;font-size:12px;color:var(--muted)}.lead-status.ok{color:var(--green)}.lead-status.err{color:var(--red)}
+.track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.track-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center}.track-val{font-size:20px;font-weight:900}.track-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:3px}.footer{text-align:center;padding:32px 20px;color:var(--dim);font-size:11px;border-top:1px solid var(--border);margin-top:32px}.loading{text-align:center;padding:32px;color:var(--muted)}.spinner{display:inline-block;width:20px;height:20px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero-inner,.evidence-grid,.beta-shell{grid-template-columns:1fr}.hero-stats,.scan-summary,.proof-strip,.leader-strip,.audit-metrics{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.desk-line{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding-top:22px}.hero-stats,.scan-summary,.proof-strip,.leader-strip,.audit-metrics,.lead-form{grid-template-columns:1fr}.signal-feed,.pricing-grid,.ai-board-grid{grid-template-columns:1fr}.nav{padding:9px 12px}.mode-btn{min-height:44px;font-size:12px}.section-title{align-items:flex-start;flex-direction:column}.feed-item{grid-template-columns:1fr}.feed-hash{text-align:left}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">Quetzal<span>Alpha</span><span class="al">Desk</span></div>
+  <div class="nav-links"><a href="#market" class="active">Market</a><a href="#scanner">Opportunity Desk</a><a href="#signals">Signals</a><a href="#ai-board">AI Board</a><a href="#evidence">Evidence</a><a href="#pricing">Pricing</a><a href="#beta">Beta</a></div>
+  <div class="nav-actions"><span class="clock" id="clock">--:-- UTC</span><span class="nav-badge">LIVE DEMO</span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">AI Opportunity Intelligence</div>
+      <h1><span class="g">Kairo Quant</span></h1>
+      <p>Centro de oportunidades crypto en tiempo real. El usuario elige operar con vision SHORT o LONG, el ecosistema escanea los pares, ordena los setups y deja evidencia auditable de cada lectura.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="val">5</div><div class="lbl">AI Agents</div></div>
+        <div class="hero-stat"><div class="val">40+</div><div class="lbl">Pairs Live</div></div>
+        <div class="hero-stat"><div class="val" id="hero-mode">SHORT</div><div class="lbl">Active Side</div></div>
+        <div class="hero-stat"><div class="val" id="hero-count">-</div><div class="lbl">Opportunities</div></div>
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="command-title"><strong>Trading Side Control</strong><span class="read-only">READ ONLY</span></div>
+      <div class="mode-toggle">
+        <button class="mode-btn as" id="btn-short" onclick="setMode('short')">SHORT<small>E1-S bearish scanner</small></button>
+        <button class="mode-btn" id="btn-long" onclick="setMode('long')">LONG<small>E3-L bullish scanner</small></button>
+      </div>
+      <div class="desk-line">
+        <div class="desk-tile"><span>Strategy</span><strong id="desk-strategy">E1-S</strong></div>
+        <div class="desk-tile"><span>Evidence</span><strong id="desk-proof">Waiting</strong></div>
+        <div class="desk-tile"><span>Market Source</span><strong>Binance Futures</strong></div>
+        <div class="desk-tile"><span>Execution</span><strong>Manual advisory</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <section class="section" id="market">
+    <div class="section-title">Market Overview - Live <span>precios y variacion de mercado</span></div>
+    <div class="ticker-row" id="ticker-row"><div class="loading"><div class="spinner"></div></div></div>
+  </section>
+
+  <section class="section" id="scanner">
+    <div class="section-title">Opportunity Desk - SHORT / LONG <span id="filter-label">E1-S: ADX>=25 | ATR%&lt;4% | Bearish>=3TF | Vol&gt;10M</span></div>
+    <div class="scanner-shell">
+      <div class="scanner-head">
+        <div>
+          <h2 id="mode-title">SHORT Opportunities</h2>
+          <p id="mode-copy">Busca continuaciones bajistas con fuerza, riesgo medible y confirmacion multi-timeframe.</p>
+        </div>
+        <button class="refresh-btn" onclick="loadScanner()">Refresh scan</button>
+      </div>
+      <div class="scan-summary" id="scan-summary">
+        <div class="scan-stat"><div class="k">All</div><div class="v">-</div></div>
+        <div class="scan-stat"><div class="k">Action</div><div class="v">-</div></div>
+        <div class="scan-stat"><div class="k">Ready</div><div class="v">-</div></div>
+        <div class="scan-stat"><div class="k">Watch</div><div class="v">-</div></div>
+        <div class="scan-stat"><div class="k">Blocked</div><div class="v">-</div></div>
+      </div>
+      <div class="proof-strip" id="scanner-proof">
+        <div class="proof-pill"><span>Evidence ID</span><strong>waiting</strong></div>
+        <div class="proof-pill"><span>Proof Hash</span><strong>waiting</strong></div>
+        <div class="proof-pill"><span>Audit File</span><strong>waiting</strong></div>
+      </div>
+      <div class="scan-wrap" id="scanner-body"><div class="loading"><div class="spinner"></div><p style="margin-top:6px;font-size:12px">Escaneando oportunidades...</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="signals">
+    <div class="section-title">Top Signal Cards - AI Ranked <span>tarjetas rapidas para revision humana</span></div>
+    <div class="signal-feed" id="signal-feed"></div>
+  </section>
+
+  <section class="section" id="ai-board">
+    <div class="section-title">AI Accuracy Board - Live Ranking <span>quien acierta mas, quien gana mas y que IA usar</span></div>
+    <div class="leader-strip" id="leader-strip">
+      <div class="leader-tile"><span>Recommended</span><strong>Loading</strong></div>
+      <div class="leader-tile"><span>Highest Accuracy</span><strong>Loading</strong></div>
+      <div class="leader-tile"><span>Most Wins</span><strong>Loading</strong></div>
+      <div class="leader-tile"><span>Best PnL</span><strong>Loading</strong></div>
+    </div>
+    <div class="ai-board-grid" id="ai-board-grid"><div class="loading"><div class="spinner"></div></div></div>
+  </section>
+
+  <section class="section" id="evidence">
+    <div class="section-title">Evidence Ledger - Audit Center <span>cada scanner deja prueba local con hash</span></div>
+    <div class="audit-metrics" id="audit-metrics">
+      <div class="audit-metric"><span>Runs</span><strong>-</strong></div>
+      <div class="audit-metric"><span>Proofs</span><strong>-</strong></div>
+      <div class="audit-metric"><span>Candidates</span><strong>-</strong></div>
+      <div class="audit-metric"><span>Actionable</span><strong>-</strong></div>
+      <div class="audit-metric"><span>Blocked</span><strong>-</strong></div>
+    </div>
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <h3>Current Scan Proof</h3>
+        <div id="evidence-current"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+      <div class="evidence-card">
+        <h3>Recent Evidence Feed</h3>
+        <div id="evidence-feed"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="track">
+    <div class="section-title">Track Record - Real Results <span>memoria de operaciones cerradas</span></div>
+    <div class="track-grid" id="track-grid"></div>
+    <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:10px">Demo advisory. Non-custodial. No ejecuta operaciones desde este panel.</p>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-title">Pricing <span>estructura inicial para beta comercial</span></div>
+    <div class="pricing-grid">
+      <div class="price-card"><div class="price-name">Free</div><div class="price-amt">$0<span>/mo</span></div><div class="price-desc">Explora sin riesgo</div><ul class="price-feat"><li>Senales con delay</li><li>Paper trading</li><li>3 pares principales</li><li>Educacion guiada</li></ul><button class="price-btn sec" onclick="openBeta('Free')">Empezar Gratis</button></div>
+      <div class="price-card feat"><div class="price-name">Pro</div><div class="price-amt">$29<span>/mo</span></div><div class="price-desc">Para traders activos</div><ul class="price-feat"><li>Scanner SHORT + LONG live</li><li>40+ pares</li><li>Alertas real-time</li><li>Readiness Meter</li><li>Evidence ledger</li></ul><button class="price-btn pri" onclick="openBeta('Pro')">Activar Pro</button></div>
+      <div class="price-card"><div class="price-name">Elite</div><div class="price-amt">$99<span>/mo</span></div><div class="price-desc">Maximo poder AI</div><ul class="price-feat"><li>Todo de Pro</li><li>5 AI agents</li><li>Consenso avanzado</li><li>API de senales</li><li>Priority support</li></ul><button class="price-btn sec" onclick="openBeta('Elite')">Contactar</button></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:14px">Non-custodial. Not financial advice. Senales para analisis y decision humana.</p>
+  </section>
+
+  <section class="section" id="beta">
+    <div class="section-title">Beta Access - Waitlist <span>sin registro pesado, solo contacto para invitar</span></div>
+    <div class="beta-shell">
+      <div class="beta-copy">
+        <h3>Entrar a la beta privada</h3>
+        <p>La demo queda libre sin registro. La beta guarda contacto para activar usuarios reales por WhatsApp, SMS o email cuando el acceso este listo.</p>
+        <div class="beta-points">
+          <div class="beta-point">Demo publica: sin login y sin friccion.</div>
+          <div class="beta-point">Beta: acceso manual para controlar calidad y soporte.</div>
+          <div class="beta-point">Registro futuro: SMS/email magico, ideal para usuarios no tecnicos.</div>
+        </div>
+      </div>
+      <form class="lead-form" id="lead-form">
+        <label>Nombre opcional<input id="lead-name" autocomplete="name" placeholder="Tu nombre"></label>
+        <label>Plan<select id="lead-plan"><option>Pro</option><option>Free</option><option>Elite</option></select></label>
+        <label class="lead-wide">WhatsApp, SMS o email<input id="lead-contact" autocomplete="email" placeholder="+502 5555 5555 o correo@email.com" required></label>
+        <label>Pais<select id="lead-country" autocomplete="country-name"><option value="">Detectando...</option></select></label>
+        <label>Idioma<select id="lead-language"><option value="es">Espanol</option><option value="en">English</option><option value="pt">Portugues</option><option value="fr">Francais</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="tr">Turkce</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="vi">Tieng Viet</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ro">Romana</option><option value="sv">Svenska</option><option value="cs">Cestina</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="bn">বাংলা</option><option value="sw">Kiswahili</option></select></label>
+        <button class="lead-submit" type="submit">Solicitar acceso beta</button>
+        <div class="lead-status" id="lead-status"></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<footer class="footer"><p>Kairo Quant - AI Opportunity Intelligence - Demo</p><p style="margin-top:3px">Read-only - Auditable - Non-custodial</p></footer>
+
+<script>
+const API='';
+let mode='short';
+const fmt=v=>Number(v||0)<1?Number(v||0).toFixed(6):Number(v||0).toLocaleString('en',{maximumFractionDigits:2});
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+function tickClock(){document.getElementById('clock').textContent=new Date().toISOString().slice(11,19)+' UTC'}
+function setMode(m){
+  mode=m;
+  const u=new URL(location.href);
+  u.searchParams.set('side',m);
+  history.replaceState(null,'',u);
+  document.getElementById('btn-short').className='mode-btn'+(m==='short'?' as':'');
+  document.getElementById('btn-long').className='mode-btn'+(m==='long'?' al':'');
+  document.getElementById('hero-mode').textContent=m==='short'?'SHORT':'LONG';
+  document.getElementById('desk-strategy').textContent=m==='short'?'E1-S':'E3-L';
+  document.getElementById('filter-label').textContent=m==='short'?'E1-S: ADX>=25 | ATR%<4% | Bearish>=3TF | Vol>10M':'E3-L: Price>EMA200 | EMA20>EMA50 | RSI<72 | Readiness Meter';
+  document.getElementById('mode-title').textContent=m==='short'?'SHORT Opportunities':'LONG Opportunities';
+  document.getElementById('mode-copy').textContent=m==='short'?'Busca continuaciones bajistas con fuerza, riesgo medible y confirmacion multi-timeframe.':'Busca setups alcistas con tendencia, pullback sano, momentum y riesgo controlado.';
+  loadScanner();
+}
+async function loadMarket(){
+  try{
+    const r=await fetch(API+'/api/market');
+    const d=await r.json();
+    document.getElementById('ticker-row').innerHTML=(d.coins||[]).map(c=>'<div class="ticker-card"><div class="ticker-sym">'+esc(c.symbol).replace('USDT','')+'</div><div class="ticker-price">$'+fmt(c.price)+'</div><div class="ticker-change '+(Number(c.change_pct)>=0?'up':'down')+'">'+(Number(c.change_pct)>=0?'+':'')+Number(c.change_pct||0).toFixed(2)+'%</div></div>').join('');
+  }catch(e){}
+}
+function stateBadge(s){
+  const m={REVIEW_NOW:'b-fire',READY:'b-ready',WATCH:'b-watch',BLOCKED_RISK:'b-block',TACTICAL_TRIGGER:'b-trig',READY_REVIEW:'b-review',PULLBACK_HOLDING:'b-pull',WATCH_PULLBACK:'b-watch',BLOCKED_EXTENDED:'b-block',BLOCKED_MACRO:'b-block',DISPARAR:'b-fire',PREPARADO:'b-ready',VIGILAR:'b-watch'};
+  return '<span class="badge '+(m[s]||'b-watch')+'">'+esc(s||'WATCH')+'</span>';
+}
+function meterColor(pct){return pct>=80?'var(--green)':pct>=60?'var(--cyan)':pct>=40?'var(--yellow)':'var(--red)'}
+function meterHtml(meter){
+  if(!meter)return '';
+  return ['macro','trend','pullback','momentum','risk'].map(k=>{const v=Number(meter[k]||0);const pct=Math.max(0,Math.min(100,v/20*100));return '<div class="meter-row"><span class="meter-lbl">'+k+'</span><div class="meter-bar"><div class="meter-fill" style="width:'+pct+'%;background:'+meterColor(pct)+'"></div></div><span class="meter-val">'+v+'/20</span></div>'}).join('');
+}
+function updateSummary(c){
+  const action=c.filter(s=>['REVIEW_NOW','TACTICAL_TRIGGER','DISPARAR'].includes(s.state)).length;
+  const ready=c.filter(s=>['READY','READY_REVIEW','PREPARADO'].includes(s.state)).length;
+  const watch=c.filter(s=>['WATCH','WATCH_PULLBACK','PULLBACK_HOLDING','VIGILAR'].includes(s.state)).length;
+  const blocked=c.filter(s=>String(s.state||'').startsWith('BLOCKED')).length;
+  document.getElementById('scan-summary').innerHTML=[
+    ['All',c.length,'var(--text)'],['Action',action,'var(--red)'],['Ready',ready,'var(--yellow)'],['Watch',watch,'var(--cyan)'],['Blocked',blocked,'var(--dim)']
+  ].map(x=>'<div class="scan-stat"><div class="k">'+x[0]+'</div><div class="v" style="color:'+x[2]+'">'+x[1]+'</div></div>').join('');
+}
+function renderEvidence(e,c){
+  const el=document.getElementById('evidence-current');
+  const evidenceId=e&&(e.evidence_id||e.id);
+  const createdAt=e&&(e.timestamp_utc||e.created_at);
+  const total=e&&Number(e.total_candidates??e.candidates_total??0);
+  const active=e&&Number(e.actionable_count??e.active_total??0);
+  const blocked=e&&Number(e.blocked_count??e.blocked_total??0);
+  if(!e||!evidenceId){
+    el.innerHTML='<div class="ev-row"><span>Status</span><span>Waiting for scan</span></div>';
+    document.getElementById('desk-proof').textContent='Waiting';
+    document.getElementById('scanner-proof').innerHTML='<div class="proof-pill"><span>Evidence ID</span><strong>waiting</strong></div><div class="proof-pill"><span>Proof Hash</span><strong>waiting</strong></div><div class="proof-pill"><span>Audit File</span><strong>waiting</strong></div>';
+    return;
+  }
+  document.getElementById('desk-proof').textContent='Hash '+String(e.proof_hash||'').slice(0,8);
+  document.getElementById('scanner-proof').innerHTML='<div class="proof-pill"><span>Evidence ID</span><strong>'+esc(evidenceId)+'</strong></div><div class="proof-pill"><span>Proof Hash</span><strong>'+esc(e.proof_hash)+'</strong></div><div class="proof-pill"><span>Audit File</span><strong>'+esc(e.evidence_file)+'</strong></div>';
+  el.innerHTML=[
+    ['Evidence ID',evidenceId],
+    ['Strategy',e.strategy+' / '+e.side],
+    ['Timestamp',createdAt],
+    ['Total found',total],
+    ['Actionable',active],
+    ['Blocked',blocked],
+    ['Proof hash','<span class="proof">'+esc(e.proof_hash)+'</span>'],
+    ['File',e.evidence_file]
+  ].map(r=>'<div class="ev-row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
+}
+async function loadEvidenceFeed(){
+  try{
+    const r=await fetch(API+'/api/demo/evidence-feed?limit=8');
+    const d=await r.json();
+    const rows=d.rows||[];
+    document.getElementById('evidence-feed').innerHTML=rows.length?rows.map(x=>{
+      const ts=String(x.timestamp_utc||x.created_at||'').slice(11,19);
+      const total=Number(x.total_candidates??x.candidates_total??0);
+      const active=Number(x.actionable_count??x.active_total??0);
+      const blocked=Number(x.blocked_count??x.blocked_total??0);
+      return '<div class="feed-item"><div class="feed-time">'+esc(ts||'--:--')+'</div><div class="feed-main"><strong>'+esc(x.strategy)+' '+esc(x.side)+' - '+total+' opps</strong><span>'+active+' action / '+blocked+' blocked</span></div><div class="feed-hash">'+esc(String(x.proof_hash||'').slice(0,10))+'</div></div>';
+    }).join(''):'<div class="ev-row"><span>Status</span><span>No evidence yet</span></div>';
+  }catch(e){document.getElementById('evidence-feed').innerHTML='<div class="ev-row"><span>Status</span><span>Error loading feed</span></div>'}
+}
+function leaderTile(x,key){
+  if(!x)return '<div class="leader-tile"><span>'+key+'</span><strong>--</strong></div>';
+  const value=key==='Highest Accuracy'?Number(x.win_rate||0).toFixed(1)+'% WR':key==='Most Wins'?Number(x.wins||0)+' wins':key==='Best PnL'?'$'+Number(x.pnl_sum||0).toFixed(4):'Score '+Number(x.score||0).toFixed(1);
+  return '<div class="leader-tile"><span>'+esc(key)+'</span><strong>'+esc(x.name||'--')+'</strong><small>'+esc(x.strategy||'--')+' | '+value+'</small></div>';
+}
+function aiTag(text,cls=''){return '<span class="ai-tag '+cls+'">'+esc(text)+'</span>'}
+function openBeta(plan){
+  const planEl=document.getElementById('lead-plan');
+  if(planEl)planEl.value=plan;
+  document.getElementById('beta')?.scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('lead-contact')?.focus(),350);
+}
+async function submitLead(e){
+  e.preventDefault();
+  const status=document.getElementById('lead-status');
+  const contact=document.getElementById('lead-contact').value.trim();
+  status.className='lead-status';
+  if(contact.length<5){
+    status.className='lead-status err';
+    status.textContent='Agrega WhatsApp, SMS o email para guardar el acceso beta.';
+    return;
+  }
+  status.textContent='Guardando solicitud...';
+  const payload={
+    name:document.getElementById('lead-name').value.trim(),
+    contact,
+    country:document.getElementById('lead-country').value.trim(),
+    language:document.getElementById('lead-language').value,
+    plan:document.getElementById('lead-plan').value,
+    source:'kairo_quant_desk_demo'
+  };
+  try{
+    const r=await fetch(API+'/api/demo/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.error||'lead_error');
+    status.className='lead-status ok';
+    status.textContent='Listo. Solicitud guardada: '+d.lead_id+'. Te activaremos manualmente en beta.';
+    document.getElementById('lead-form').reset();
+    document.getElementById('lead-plan').value=payload.plan;
+  }catch(err){
+    status.className='lead-status err';
+    status.textContent='No se pudo guardar ahora. Revisa el contacto e intenta de nuevo.';
+  }
+}
+async function loadAiBoard(){
+  try{
+    const r=await fetch(API+'/api/demo/ai-leaderboard');
+    const d=await r.json();
+    const leaders=d.leaders||{};
+    document.getElementById('leader-strip').innerHTML=[
+      leaderTile(leaders.recommended,'Recommended'),
+      leaderTile(leaders.accuracy,'Highest Accuracy'),
+      leaderTile(leaders.wins,'Most Wins'),
+      leaderTile(leaders.profit,'Best PnL')
+    ].join('');
+    const agents=d.agents||[];
+    document.getElementById('ai-board-grid').innerHTML=agents.map(a=>{
+      const score=Math.max(0,Math.min(99,Number(a.score||0)));
+      const pnl=Number(a.pnl_sum||0);
+      const wr=Number(a.win_rate||0);
+      const confidence=Number(a.confidence||0);
+      const hot=a.action_label==='RECOMMENDED';
+      const paused=a.action_label==='PAUSED';
+      return '<div class="ai-card '+(paused?'paused':'')+'"><div class="ai-top"><div><div class="ai-name">#'+esc(a.rank)+' '+esc(a.name)+'</div><div class="ai-meta">'+esc(a.strategy)+' | '+esc(a.side)+' | '+esc(a.state)+'</div></div><div class="ai-score" style="--p:'+score+'" data-score="'+score.toFixed(1)+'"></div></div><div class="ai-desc">'+esc(a.description)+'</div><div class="ai-stats"><div class="ai-stat"><span>Win Rate</span><strong>'+wr.toFixed(1)+'%</strong></div><div class="ai-stat"><span>Wins</span><strong>'+Number(a.wins||0)+'/'+Number(a.trades||0)+'</strong></div><div class="ai-stat"><span>Net PnL</span><strong style="color:'+(pnl>=0?'var(--green)':'var(--red)')+'">$'+pnl.toFixed(4)+'</strong></div></div><div><div class="ai-bar"><div style="width:'+confidence+'%"></div></div><div class="ai-meta" style="margin-top:5px">sample confidence '+confidence.toFixed(0)+'% - '+esc(a.confidence_label)+'</div></div><div class="ai-tags">'+aiTag(a.action_label,hot?'hot':paused?'warn':'')+aiTag('avg '+Number(a.avg_pnl||0).toFixed(4))+aiTag('losses '+Number(a.losses||0))+'</div></div>';
+    }).join('');
+  }catch(e){
+    document.getElementById('ai-board-grid').innerHTML='<div style="color:var(--red);font-size:12px">Error loading AI board</div>';
+  }
+}
+async function loadEvidenceSummary(){
+  try{
+    const r=await fetch(API+'/api/demo/evidence-summary?limit=500');
+    const d=await r.json();
+    document.getElementById('audit-metrics').innerHTML=[
+      ['Runs',d.runs_total||0,'var(--text)'],
+      ['Proofs',d.proofs_total||0,'var(--cyan)'],
+      ['Candidates',d.candidates_total||0,'var(--text)'],
+      ['Actionable',d.active_total||0,'var(--green)'],
+      ['Blocked',d.blocked_total||0,'var(--yellow)']
+    ].map(x=>'<div class="audit-metric"><span>'+x[0]+'</span><strong style="color:'+x[2]+'">'+x[1]+'</strong></div>').join('');
+  }catch(e){}
+}
+function renderRows(c){
+  if(mode==='short'){
+    return '<table class="scan-table"><thead><tr><th>#</th><th>Par</th><th>Estado</th><th>Score</th><th>Precio</th><th>Stop</th><th>TP1</th><th>R:R</th><th>ADX</th><th>ATR%</th><th>RSI</th><th>MACD</th><th>24h</th><th>Vol</th></tr></thead><tbody>'+c.map((s,i)=>'<tr><td>'+(i+1)+'</td><td style="font-weight:850">'+esc(s.symbol)+'</td><td>'+stateBadge(s.state)+'</td><td>'+esc(s.score)+'</td><td>$'+fmt(s.price)+'</td><td style="color:var(--yellow)">+'+esc(s.stop_pct)+'%</td><td>$'+fmt(s.tp1)+'</td><td style="color:var(--green)">'+esc(s.rr)+':1</td><td>'+esc(s.adx)+'</td><td>'+esc(s.atr_pct)+'%</td><td>'+esc(s.rsi)+'</td><td>'+(s.macd==='bearish'?'<span style="color:var(--red)">Bear</span>':'<span style="color:var(--green)">Bull</span>')+'</td><td style="color:'+(Number(s.change_pct)<0?'var(--red)':'var(--green)')+'">'+(Number(s.change_pct)>0?'+':'')+esc(s.change_pct)+'%</td><td>$'+esc(s.vol_m)+'M</td></tr>').join('')+'</tbody></table>';
+  }
+  return '<table class="scan-table"><thead><tr><th>#</th><th>Par</th><th>Estado</th><th>Ready</th><th>Precio</th><th>Stop</th><th>TP1</th><th>R:R</th><th>ADX</th><th>ATR%</th><th>RSI</th><th>MACD</th><th>24h</th><th>Vol</th></tr></thead><tbody>'+c.map((s,i)=>'<tr><td>'+(i+1)+'</td><td style="font-weight:850">'+esc(s.symbol)+'</td><td>'+stateBadge(s.state)+'</td><td style="color:'+(Number(s.readiness)>=85?'var(--green)':Number(s.readiness)>=75?'var(--cyan)':'var(--muted)')+'">'+esc(s.readiness)+'/100</td><td>$'+fmt(s.price)+'</td><td style="color:var(--yellow)">-'+esc(s.stop_pct)+'%</td><td>$'+fmt(s.tp1)+'</td><td style="color:var(--green)">'+esc(s.rr)+':1</td><td>'+esc(s.adx)+'</td><td>'+esc(s.atr_pct)+'%</td><td>'+esc(s.rsi)+'</td><td>'+(s.macd==='bullish'?'<span style="color:var(--green)">Bull</span>':'<span style="color:var(--red)">Bear</span>')+'</td><td style="color:'+(Number(s.change_pct)>0?'var(--green)':'var(--red)')+'">'+(Number(s.change_pct)>0?'+':'')+esc(s.change_pct)+'%</td><td>$'+esc(s.vol_m)+'M</td></tr>').join('')+'</tbody></table>';
+}
+function renderCards(c){
+  const f=document.getElementById('signal-feed');
+  f.innerHTML=c.slice(0,6).map(s=>{
+    const side=mode==='short'?'short':'long';
+    const sideLabel=mode==='short'?'SHORT':'LONG';
+    return '<div class="sig-card '+side+'"><div class="sig-hdr"><span class="sig-sym">'+esc(s.symbol)+'</span><span class="sig-side '+side+'">'+sideLabel+'</span></div><div class="sig-grid"><div class="sig-item"><span class="k">Entry</span> <span class="v">$'+fmt(s.price)+'</span></div><div class="sig-item"><span class="k">Stop</span> <span class="v" style="color:var(--yellow)">'+(mode==='short'?'+':'-')+esc(s.stop_pct)+'%</span></div><div class="sig-item"><span class="k">TP1</span> <span class="v">$'+fmt(s.tp1)+'</span></div><div class="sig-item"><span class="k">R:R</span> <span class="v" style="color:var(--green)">'+esc(s.rr)+':1</span></div><div class="sig-item"><span class="k">'+(s.readiness?'Ready':'Score')+'</span> <span class="v" style="color:var(--purple)">'+esc(s.readiness||s.score)+'</span></div><div class="sig-item"><span class="k">24h</span> <span class="v" style="color:'+(Number(s.change_pct)<0?'var(--red)':'var(--green)')+'">'+esc(s.change_pct)+'%</span></div></div>'+(s.meter?meterHtml(s.meter):'<div class="meters"><span class="m '+(Number(s.adx)>=30?'ok':'warn')+'">ADX '+esc(s.adx)+'</span><span class="m '+(Number(s.atr_pct)<3?'ok':'warn')+'">ATR '+esc(s.atr_pct)+'%</span><span class="m '+(Number(s.rsi)<40?'ok':'warn')+'">RSI '+esc(s.rsi)+'</span><span class="m '+((mode==='short'?s.macd==='bearish':s.macd==='bullish')?'ok':'warn')+'">'+esc(String(s.macd||'').toUpperCase())+'</span></div>')+'</div>';
+  }).join('');
+}
+async function loadScanner(){
+  const b=document.getElementById('scanner-body');
+  b.innerHTML='<div class="loading"><div class="spinner"></div><p style="margin-top:6px;font-size:12px">Escaneando '+(mode==='short'?'SHORT':'LONG')+' en tiempo real...</p></div>';
+  try{
+    const url=mode==='short'?'/api/scanner/e1s':'/api/scanner/e3l';
+    const r=await fetch(API+url);
+    const d=await r.json();
+    const c=d.candidates||[];
+    document.getElementById('hero-count').textContent=c.length;
+    updateSummary(c);
+    renderEvidence(d.evidence,c);
+    loadEvidenceFeed();
+    loadEvidenceSummary();
+    if(!c.length){
+      b.innerHTML='<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">No hay oportunidades '+(mode==='short'?'E1-S SHORT':'E3-L LONG')+' ahora. La estrategia esta filtrando ruido.</div>';
+      document.getElementById('signal-feed').innerHTML='';
+      return;
+    }
+    b.innerHTML=renderRows(c);
+    renderCards(c);
+  }catch(e){
+    b.innerHTML='<div style="padding:24px;text-align:center;color:var(--red);font-size:12px">Error loading scanner</div>';
+  }
+}
+async function loadTrack(){
+  try{
+    const r=await fetch(API+'/api/demo/track-record');
+    const d=await r.json();
+    const g=document.getElementById('track-grid');
+    const sm=d.summary||{};
+    const strats=d.strategies||[];
+    const e1s=strats.find(s=>s.strategy==='E1-S')||{};
+    g.innerHTML='<div class="track-card"><div class="track-val" style="color:var(--green)">'+(e1s.win_rate||60)+'%</div><div class="track-lbl">WR E1-S</div></div><div class="track-card"><div class="track-val" style="color:var(--green)">'+(sm.profit_factor||'2.27')+'</div><div class="track-lbl">Profit Factor</div></div><div class="track-card"><div class="track-val" style="color:var(--cyan)">1.6:1</div><div class="track-lbl">Risk:Reward</div></div><div class="track-card"><div class="track-val">'+(sm.total_trades||10)+'</div><div class="track-lbl">Total Trades</div></div><div class="track-card"><div class="track-val" style="color:'+(Number(sm.total_pnl)>=0?'var(--green)':'var(--red)')+'">$'+(sm.total_pnl||0.95)+'</div><div class="track-lbl">Net PnL</div></div><div class="track-card"><div class="track-val" style="color:var(--yellow)">DEMO</div><div class="track-lbl">Stage</div></div>';
+  }catch(e){}
+}
+const initialMode=new URLSearchParams(location.search).get('side')==='long'?'long':'short';
+tickClock();loadMarket();loadTrack();loadAiBoard();loadEvidenceFeed();loadEvidenceSummary();setMode(initialMode);
+setInterval(tickClock,1000);setInterval(loadMarket,30000);setInterval(loadScanner,60000);setInterval(loadAiBoard,60000);setInterval(loadEvidenceFeed,60000);setInterval(loadEvidenceSummary,60000);
+document.querySelectorAll('.nav-links a').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('.nav-links a').forEach(x=>x.classList.remove('active'));a.classList.add('active')})});
+document.getElementById('lead-form')?.addEventListener('submit',submitLead);
+const ALL_COUNTRIES=["Afghanistan","Albania","Algeria","Andorra","Angola","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Cambodia","Cameroon","Canada","Cape Verde","Chad","Chile","China","Colombia","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Estonia","Ethiopia","Fiji","Finland","France","Gabon","Georgia","Germany","Ghana","Greece","Guatemala","Guinea","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Liberia","Libya","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Mauritius","Mexico","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Macedonia","Norway","Oman","Pakistan","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saudi Arabia","Senegal","Serbia","Sierra Leone","Singapore","Slovakia","Slovenia","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Togo","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
+const cs=document.getElementById('lead-country');
+if(cs){cs.innerHTML='<option value="">Detectando...</option>'+ALL_COUNTRIES.map(c=>'<option value="'+c+'">'+c+'</option>').join('')}
+fetch(API+'/api/demo/geo').then(r=>r.json()).then(d=>{
+  if(d.country&&cs){cs.value=d.country;if(!cs.value){const o=document.createElement('option');o.value=d.country;o.textContent=d.country;o.selected=true;cs.prepend(o)}}
+  if(d.language)document.getElementById('lead-language').value=d.language;
+}).catch(()=>{
+  if(cs)cs.querySelector('option').textContent='Select country';
+  const bl=(navigator.language||'en').slice(0,2);
+  const lm={es:'es',pt:'pt',tr:'tr',fr:'fr',de:'de',it:'it',ar:'ar',hi:'hi',zh:'zh',ja:'ja',ko:'ko',ru:'ru',vi:'vi',th:'th',id:'id'};
+  if(lm[bl])document.getElementById('lead-language').value=lm[bl];
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+const _sid='kq_'+Math.random().toString(36).slice(2,10);
+async function hb(){try{const r=await fetch(API+'/api/online/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:_sid})});const d=await r.json();const el=document.getElementById('online-count');if(el)el.textContent=d.online+' online'}catch(e){}}
+hb();setInterval(hb,30000);
+</script>
+<div style="position:fixed;top:60px;right:16px;z-index:150;background:rgba(17,24,39,0.9);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:6px 12px;font-size:11px;display:flex;align-items:center;gap:6px;backdrop-filter:blur(8px)"><span style="width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;animation:pulse 2s infinite;display:inline-block"></span><span id="online-count" style="color:#10b981;font-weight:700">1 online</span></div>
+<div id="tg-w" style="position:fixed;bottom:16px;right:16px;z-index:200">
+<div id="tg-c" style="display:none;width:300px;height:400px;background:rgba(17,24,39,0.95);border:1px solid rgba(31,41,55,0.6);border-radius:14px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.4)">
+<div style="background:rgba(16,185,129,0.1);border-bottom:1px solid rgba(31,41,55,0.6);padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:800;color:#10b981">Kairo Quant Chat</div><div style="font-size:10px;color:#6b7280">Community</div></div><button onclick="tc()" style="background:none;border:none;color:#6b7280;font-size:18px;cursor:pointer">&times;</button></div>
+<div style="padding:14px;height:calc(100% - 105px);overflow-y:auto;font-size:12px;color:#e5e7eb"><div style="background:rgba(16,185,129,0.08);border-radius:10px;padding:10px;margin-bottom:8px"><strong style="color:#10b981">Kairo Bot</strong><br>Welcome! Join Telegram for live signals and community.</div><div style="background:rgba(6,182,212,0.08);border-radius:10px;padding:10px;margin-bottom:8px"><strong style="color:#06b6d4">AI Pulse</strong><br>Market updates every 30s. SHORT + LONG signals live.</div><div style="background:rgba(139,92,246,0.08);border-radius:10px;padding:10px"><strong style="color:#8b5cf6">Community</strong><br>Share strategies, learn, grow. Non-custodial.</div></div>
+<div style="padding:10px 14px;border-top:1px solid rgba(31,41,55,0.6);display:flex;gap:8px"><a href="https://t.me/kairoquant" target="_blank" style="flex:1;text-align:center;padding:10px;background:linear-gradient(135deg,#10b981,#06b6d4);color:#000;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">Join Telegram</a><a href="https://wa.me/?text=Kairo%20Quant%20beta" target="_blank" style="flex:1;text-align:center;padding:10px;background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3);border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">WhatsApp</a></div>
+</div>
+<button id="tg-b" onclick="tc()" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#10b981,#06b6d4);border:none;cursor:pointer;box-shadow:0 4px 16px rgba(16,185,129,0.3);font-size:22px;display:flex;align-items:center;justify-content:center;margin-left:auto;margin-top:8px">💬</button>
+</div>
+<script>function tc(){const c=document.getElementById('tg-c'),b=document.getElementById('tg-b');if(c.style.display==='none'){c.style.display='block';b.style.display='none'}else{c.style.display='none';b.style.display='flex'}}</script>
+</body>
+</html>
